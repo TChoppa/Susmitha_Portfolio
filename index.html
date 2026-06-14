@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Susmitha Rasthapuram | Sales & Customer Success</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800&display=swap');
+
+/* ── TOKENS ── */
+:root {
+  --bg:        #F4F6FB;
+  --surface:   #FFFFFF;
+  --surface2:  #EEF1F8;
+  --border:    rgba(67,56,202,0.12);
+  --border2:   rgba(67,56,202,0.28);
+  --accent:    #4338CA;
+  --accent2:   #6366F1;
+  --accent3:   #818CF8;
+  --slate:     #64748B;
+  --text:      #1E293B;
+  --heading:   #0F172A;
+  --radius:    16px;
+  --shadow:    0 2px 16px rgba(67,56,202,0.08);
+  --shadow-md: 0 8px 32px rgba(67,56,202,0.13);
+  --nav-bg:    rgba(244,246,251,0.93);
+  --footer-bg: #FFFFFF;
+  --dot:       rgba(67,56,202,0.055);
+}
+[data-theme="dark"] {
+  --bg:        #0B1220;
+  --surface:   #111827;
+  --surface2:  #1a2438;
+  --border:    rgba(99,102,241,0.15);
+  --border2:   rgba(99,102,241,0.32);
+  --accent:    #818CF8;
+  --accent2:   #6366F1;
+  --accent3:   #a5b4fc;
+  --slate:     #8A9BB5;
+  --text:      #D8E4F0;
+  --heading:   #FFFFFF;
+  --shadow:    0 2px 16px rgba(0,0,0,0.3);
+  --shadow-md: 0 8px 32px rgba(0,0,0,0.45);
+  --nav-bg:    rgba(11,18,32,0.92);
+  --footer-bg: #111827;
+  --dot:       rgba(99,102,241,0.06);
+}
+
+/* ── RESET ── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.6;overflow-x:hidden;
+  transition:background .35s,color .35s;
+}
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);
+  background-size:28px 28px;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;height:60px;
+  background:var(--nav-bg);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--accent);letter-spacing:-.3px;flex-shrink:0;}
+.nav-links{display:none;gap:4px;list-style:none;}
+.nav-links a{color:var(--slate);font-size:.82rem;font-weight:500;padding:6px 14px;border-radius:40px;border:1px solid transparent;transition:all .2s;}
+.nav-links a:hover{color:var(--accent);border-color:var(--border2);background:rgba(67,56,202,.07);}
+
+/* right side of nav */
+.nav-right{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+
+/* HIRE ME – hidden on mobile, shown on desktop */
+.nav-cta{
+  display:none;
+  align-items:center;gap:6px;
+  background:var(--accent);color:#fff;font-weight:700;font-size:.82rem;
+  padding:8px 18px;border-radius:40px;transition:all .2s;
+  box-shadow:0 2px 10px rgba(67,56,202,.25);white-space:nowrap;
+}
+.nav-cta:hover{background:var(--accent2);transform:translateY(-1px);}
+
+/* THEME TOGGLE */
+.theme-toggle{display:flex;align-items:center;gap:7px;cursor:pointer;user-select:none;}
+.toggle-label{font-size:.72rem;font-weight:600;color:var(--slate);white-space:nowrap;}
+.toggle-track{
+  position:relative;width:42px;height:22px;flex-shrink:0;
+  background:var(--surface2);border:1.5px solid var(--border2);
+  border-radius:40px;transition:all .3s;
+}
+[data-theme="dark"] .toggle-track{background:rgba(99,102,241,.25);border-color:rgba(99,102,241,.5);}
+.toggle-thumb{
+  position:absolute;top:2px;left:2px;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--accent);transition:all .3s;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;line-height:1;
+}
+[data-theme="dark"] .toggle-thumb{transform:translateX(20px);}
+
+/* HAMBURGER */
+.hamburger{
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+  width:36px;height:36px;cursor:pointer;padding:5px;
+  background:transparent;border:1.5px solid var(--border2);border-radius:9px;
+  transition:all .2s;flex-shrink:0;
+}
+.hamburger span{display:block;height:2px;border-radius:2px;background:var(--accent);transition:all .3s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+/* MOBILE DRAWER */
+.mobile-menu{
+  display:none;position:fixed;inset:0;z-index:190;
+  background:var(--bg);flex-direction:column;
+  padding:80px 28px 40px;gap:4px;
+  opacity:0;transform:translateY(-8px);
+  transition:opacity .25s,transform .25s;pointer-events:none;
+  overflow-y:auto;
+}
+.mobile-menu.open{opacity:1;transform:translateY(0);pointer-events:all;}
+.mobile-menu a{
+  display:block;color:var(--text);
+  font-size:1.4rem;font-weight:700;padding:16px 0;
+  border-bottom:1px solid var(--border);transition:color .2s;
+  font-family:'Playfair Display',serif;
+}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--accent);}
+.mob-cta{
+  display:flex!important;align-items:center;justify-content:center;
+  margin-top:28px;background:var(--accent)!important;color:#fff!important;
+  font-size:1rem;font-weight:700;padding:16px 32px;
+  border-radius:40px;font-family:'Inter',sans-serif!important;
+}
+
+/* ── HERO (mobile-first) ── */
+.hero{
+  display:flex;flex-direction:column;
+  padding:80px 16px 48px;
+  max-width:1200px;margin:0 auto;
+  gap:32px;position:relative;z-index:1;
+}
+.hero-glow{
+  position:absolute;pointer-events:none;
+  width:320px;height:320px;
+  background:radial-gradient(circle,rgba(67,56,202,.09),transparent 70%);
+  top:10%;left:-60px;z-index:0;
+}
+.hero-left{position:relative;z-index:1;}
+.hero-right{position:relative;z-index:1;}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:.68rem;font-weight:700;letter-spacing:2.5px;
+  text-transform:uppercase;color:var(--accent);margin-bottom:16px;
+}
+.eyebrow::before{content:'';display:block;width:24px;height:1.5px;background:var(--accent);}
+
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:2.6rem;font-weight:800;line-height:1.08;letter-spacing:-1.5px;
+  color:var(--heading);margin-bottom:8px;
+}
+.hero h1 span{
+  background:linear-gradient(135deg,var(--accent),var(--accent2),var(--accent3));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hero-title-sub{font-size:.95rem;font-weight:500;color:var(--accent);margin-bottom:16px;}
+.hero-desc{font-size:.9rem;color:var(--slate);line-height:1.8;margin-bottom:24px;}
+
+.hero-pills{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:28px;}
+.pill{
+  font-size:.73rem;font-weight:500;padding:5px 13px;
+  border-radius:40px;border:1px solid var(--border2);
+  color:var(--accent);background:rgba(67,56,202,.07);transition:all .2s;
+}
+
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px;}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--accent);color:#fff;font-weight:700;font-size:.86rem;
+  padding:12px 22px;border-radius:40px;transition:all .22s;
+  box-shadow:0 3px 14px rgba(67,56,202,.28);
+}
+.btn-primary:hover{background:var(--accent2);transform:translateY(-2px);}
+.btn-outline{
+  display:inline-flex;align-items:center;gap:7px;
+  border:1.5px solid var(--border2);color:var(--accent);font-weight:500;font-size:.86rem;
+  padding:12px 22px;border-radius:40px;transition:all .22s;background:transparent;
+}
+.btn-outline:hover{border-color:var(--accent);background:rgba(67,56,202,.07);}
+
+/* PROFILE CARD */
+.profile-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:20px;padding:24px;
+  position:relative;overflow:hidden;
+  box-shadow:var(--shadow-md);
+}
+.profile-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));
+}
+.profile-avatar{
+  width:64px;height:64px;border-radius:50%;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;margin-bottom:12px;
+  box-shadow:0 6px 20px rgba(67,56,202,.28);
+}
+.profile-name{font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:800;color:var(--heading);}
+.profile-role{font-size:.8rem;color:var(--accent);margin-top:3px;margin-bottom:2px;font-weight:500;}
+.profile-loc{font-size:.75rem;color:var(--slate);margin-bottom:18px;}
+
+.open-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(72,187,120,.1);border:1px solid rgba(72,187,120,.3);
+  color:#16A34A;font-size:.67rem;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;
+  padding:4px 11px;border-radius:40px;margin-bottom:18px;
+}
+.open-badge::before{content:'●';animation:pulse 1.8s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:18px;}
+.stat-box{
+  background:var(--bg);border:1px solid var(--border);
+  border-radius:10px;padding:12px 6px;text-align:center;
+}
+.stat-box .num{font-size:1.3rem;font-weight:900;color:var(--accent);line-height:1;}
+.stat-box .lbl{font-size:.58rem;color:var(--slate);text-transform:uppercase;letter-spacing:.8px;margin-top:3px;}
+
+.contact-list{display:flex;flex-direction:column;gap:7px;}
+.contact-row{
+  display:flex;align-items:center;gap:9px;
+  padding:9px 11px;background:var(--bg);
+  border:1px solid var(--border);border-radius:9px;
+  font-size:.78rem;color:var(--text);transition:all .2s;
+}
+a.contact-row:hover{border-color:var(--border2);color:var(--accent);}
+.contact-icon{
+  width:26px;height:26px;border-radius:7px;
+  background:rgba(67,56,202,.1);
+  display:flex;align-items:center;justify-content:center;font-size:.82rem;flex-shrink:0;
+}
+
+/* ── SECTIONS ── */
+.section-wrap{max-width:1200px;margin:0 auto;padding:56px 16px;position:relative;z-index:1;}
+hr.divider{max-width:1200px;margin:0 auto;border:none;border-top:1px solid var(--border);}
+
+.s-eye{
+  font-size:.68rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;
+  color:var(--accent);margin-bottom:8px;display:flex;align-items:center;gap:8px;
+}
+.s-eye::before{content:'';display:block;width:14px;height:1.5px;background:var(--accent);}
+.s-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,5vw,2.6rem);
+  font-weight:800;color:var(--heading);letter-spacing:-1px;margin-bottom:10px;
+}
+.s-sub{font-size:.9rem;color:var(--slate);line-height:1.7;margin-bottom:36px;}
+
+/* IMPACT */
+.impact-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.impact-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:22px 16px;
+  text-align:center;position:relative;overflow:hidden;
+  box-shadow:var(--shadow);transition:all .3s;
+}
+.impact-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  transform:scaleX(0);transform-origin:left;transition:transform .4s;
+}
+.impact-card:hover{border-color:var(--border2);transform:translateY(-3px);box-shadow:var(--shadow-md);}
+.impact-card:hover::before{transform:scaleX(1);}
+.impact-num{font-size:2.2rem;font-weight:900;color:var(--accent);line-height:1;}
+.impact-suffix{font-size:1.1rem;}
+.impact-label{font-size:.75rem;color:var(--slate);margin-top:8px;line-height:1.4;}
+
+/* TIMELINE */
+.timeline{position:relative;}
+.timeline::before{
+  content:'';position:absolute;left:14px;top:0;bottom:0;
+  width:1.5px;background:linear-gradient(to bottom,var(--accent),rgba(67,56,202,.05));
+}
+.tl-item{display:flex;gap:20px;margin-bottom:28px;}
+.tl-dot{flex:0 0 28px;display:flex;justify-content:center;padding-top:10px;}
+.tl-dot-inner{
+  width:12px;height:12px;border-radius:50%;
+  background:var(--accent);border:2.5px solid var(--bg);
+  box-shadow:0 0 0 3px rgba(67,56,202,.2);z-index:1;
+}
+.tl-card{
+  flex:1;background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:18px;
+  box-shadow:var(--shadow);transition:all .3s;
+}
+.tl-card:hover{border-color:var(--border2);box-shadow:var(--shadow-md);}
+.tl-header{display:flex;flex-direction:column;gap:6px;margin-bottom:14px;}
+.tl-company{font-weight:800;font-size:1rem;color:var(--heading);}
+.tl-role{font-size:.82rem;color:var(--accent);font-weight:500;}
+.tl-period{
+  font-size:.72rem;color:var(--slate);background:var(--surface2);
+  padding:4px 12px;border-radius:40px;border:1px solid var(--border);
+  align-self:flex-start;
+}
+.tl-bullets{list-style:none;display:flex;flex-direction:column;gap:7px;margin-bottom:14px;}
+.tl-bullets li{
+  font-size:.83rem;color:var(--text);line-height:1.6;
+  display:flex;align-items:flex-start;gap:8px;
+}
+.tl-bullets li::before{content:'↗';color:var(--accent);flex-shrink:0;font-weight:700;font-size:.72rem;margin-top:3px;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:5px;}
+.tl-tag{
+  font-size:.68rem;padding:3px 10px;
+  background:rgba(67,56,202,.08);border:1px solid rgba(67,56,202,.18);
+  color:var(--accent);border-radius:40px;
+}
+
+/* SKILLS */
+.skills-wrap{display:grid;grid-template-columns:1fr;gap:16px;}
+.skill-group{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);}
+.sg-title{font-weight:700;font-size:.88rem;color:var(--heading);margin-bottom:14px;display:flex;align-items:center;gap:9px;}
+.sg-icon{width:30px;height:30px;border-radius:8px;background:rgba(67,56,202,.1);display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;}
+.skill-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.sk-chip{
+  font-size:.74rem;font-weight:500;padding:5px 13px;
+  border-radius:40px;border:1px solid var(--border2);
+  color:var(--accent);background:rgba(67,56,202,.06);transition:all .2s;cursor:default;
+}
+.sk-chip:hover{background:rgba(67,56,202,.15);}
+
+/* EDUCATION */
+.edu-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.edu-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);transition:all .3s;
+}
+.edu-card:hover{border-color:var(--border2);box-shadow:var(--shadow-md);}
+.edu-degree{font-weight:700;font-size:.88rem;color:var(--heading);margin-bottom:5px;}
+.edu-school{font-size:.78rem;color:var(--slate);margin-bottom:8px;line-height:1.4;}
+.edu-year{font-size:.7rem;color:var(--accent);font-weight:600;}
+.edu-score{font-size:.7rem;color:var(--slate);margin-top:2px;}
+
+/* LANGUAGES */
+.lang-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px;}
+.lang-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:12px 20px;text-align:center;min-width:90px;
+  box-shadow:var(--shadow);
+}
+.lang-name{font-weight:700;font-size:.85rem;color:var(--heading);}
+.lang-level{font-size:.68rem;color:var(--slate);margin-top:2px;}
+
+/* STRENGTHS */
+.strengths-grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.strength-item{
+  display:flex;align-items:flex-start;gap:12px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:16px 18px;box-shadow:var(--shadow);transition:all .3s;
+}
+.strength-item:hover{border-color:var(--border2);box-shadow:var(--shadow-md);}
+.s-icon{font-size:1.2rem;flex-shrink:0;}
+.s-text{font-size:.84rem;color:var(--slate);line-height:1.6;}
+
+/* CONTACT GRID */
+.contact-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:600px;}
+.contact-card{
+  display:flex;align-items:center;gap:12px;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:16px 18px;font-size:.85rem;color:var(--text);
+  box-shadow:var(--shadow);transition:all .2s;
+}
+a.contact-card:hover{border-color:var(--border2);color:var(--accent);}
+.contact-card-icon{
+  width:38px;height:38px;border-radius:10px;flex-shrink:0;
+  background:rgba(67,56,202,.1);display:flex;align-items:center;justify-content:center;font-size:1rem;
+}
+.contact-card-label{font-size:.68rem;color:var(--slate);margin-bottom:2px;}
+.contact-card-value{color:var(--text);font-size:.83rem;word-break:break-all;}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:32px 16px;
+  border-top:1px solid var(--border);
+  color:var(--slate);font-size:.8rem;
+  background:var(--footer-bg);position:relative;z-index:1;
+}
+.footer-logo{font-family:'Playfair Display',serif;font-size:1.15rem;color:var(--accent);margin-bottom:6px;}
+
+/* SCROLL FADE */
+.fade-up{opacity:0;transform:translateY(20px);transition:opacity .5s ease,transform .5s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ── TABLET 600px+ ── */
+@media(min-width:600px){
+  .hero{padding:90px 24px 56px;}
+  .hero h1{font-size:3.2rem;}
+  .impact-grid{grid-template-columns:repeat(2,1fr);}
+  .edu-grid{grid-template-columns:repeat(2,1fr);}
+  .strengths-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:repeat(2,1fr);}
+  .section-wrap{padding:64px 24px;}
+}
+
+/* ── DESKTOP 900px+ ── */
+@media(min-width:900px){
+  nav{padding:0 40px;height:64px;}
+  .nav-links{display:flex;}
+  .nav-cta{display:inline-flex;}
+  .hamburger{display:none;}
+
+  .hero{
+    flex-direction:row;align-items:center;
+    padding:120px 48px 80px;gap:60px;
+  }
+  .hero-left{flex:1;}
+  .hero-right{flex:0 0 360px;}
+  .hero h1{font-size:clamp(2.8rem,4.5vw,4.5rem);letter-spacing:-2px;}
+  .hero-desc{max-width:460px;}
+  .profile-card{padding:32px;}
+  .profile-avatar{width:72px;height:72px;}
+
+  .impact-grid{grid-template-columns:repeat(4,1fr);}
+  .skills-wrap{grid-template-columns:repeat(2,1fr);}
+  .edu-grid{grid-template-columns:repeat(3,1fr);}
+  .strengths-grid{grid-template-columns:repeat(2,1fr);}
+  .contact-grid{grid-template-columns:repeat(2,1fr);}
+
+  .tl-header{flex-direction:row;justify-content:space-between;align-items:flex-start;}
+  .tl-period{align-self:auto;}
+
+  .section-wrap{padding:88px 48px;}
+  .toggle-label{display:block;}
+}
+
+/* Hide toggle label on very small screens */
+@media(max-width:380px){
+  .toggle-label{display:none;}
+  .hero h1{font-size:2.2rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- MOBILE DRAWER -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about"      onclick="closeMobile()">About</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#skills"     onclick="closeMobile()">Skills</a>
+  <a href="#education"  onclick="closeMobile()">Education</a>
+  <a href="#contact"    onclick="closeMobile()">Contact</a>
+  <a href="mailto:r.susmitha11@gmail.com" class="mob-cta" onclick="closeMobile()">✉ Hire Me</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">SR.</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="theme-toggle" id="themeToggle">
+      <span class="toggle-label" id="toggleLabel">Light</span>
+      <div class="toggle-track"><div class="toggle-thumb" id="toggleThumb">☀️</div></div>
+    </div>
+    <a href="mailto:r.susmitha11@gmail.com" class="nav-cta">✉ Hire Me</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="about">
+  <div class="hero-glow"></div>
+  <div class="hero-left">
+    <div class="eyebrow">Sales &amp; Customer Success · 3+ Years</div>
+    <h1>Susmitha<br><span>Rasthapuram</span></h1>
+    <div class="hero-title-sub">Inside Sales · Customer Success · Client Relations</div>
+    <p class="hero-desc">Results-driven professional with a track record of turning customer interactions into lasting relationships and revenue growth. I thrive at the intersection of empathy and persuasion — consistently hitting 95%+ CSAT and driving real business outcomes.</p>
+    <div class="hero-pills">
+      <span class="pill">Lead Conversion</span>
+      <span class="pill">Customer Success</span>
+      <span class="pill">CRM Management</span>
+      <span class="pill">Consultative Selling</span>
+      <span class="pill">Relationship Management</span>
+      <span class="pill">Negotiation</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="mailto:r.susmitha11@gmail.com" class="btn-primary">✉ Get In Touch</a>
+      <a href="tel:+917569489002" class="btn-outline">📞 +91 75694 89002</a>
+      <a href="#experience" class="btn-outline">View Experience ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-avatar">👩‍💼</div>
+      <div class="open-badge">Open to Opportunities</div>
+      <div class="profile-name">Susmitha Rasthapuram</div>
+      <div class="profile-role">Sales &amp; Customer Relations Professional</div>
+      <div class="profile-loc">📍 Bangalore, India</div>
+      <div class="stat-row">
+        <div class="stat-box"><div class="num" data-target="95">0</div><div class="lbl">% CSAT</div></div>
+        <div class="stat-box"><div class="num" data-target="60">0</div><div class="lbl">Daily Calls</div></div>
+        <div class="stat-box"><div class="num" data-target="3">0</div><div class="lbl">+ Yrs Exp</div></div>
+      </div>
+      <div class="contact-list">
+        <a href="mailto:r.susmitha11@gmail.com" class="contact-row"><div class="contact-icon">✉</div>r.susmitha11@gmail.com</a>
+        <a href="tel:+917569489002" class="contact-row"><div class="contact-icon">📱</div>+91 75694 89002</a>
+        <div class="contact-row"><div class="contact-icon">📍</div>Bangalore, Karnataka</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- IMPACT -->
+<div class="section-wrap" id="impact">
+  <div class="s-eye">By The Numbers</div>
+  <h2 class="s-title">Measurable Impact</h2>
+  <p class="s-sub">Numbers that tell the story. Tangible value delivered across every role.</p>
+  <div class="impact-grid">
+    <div class="impact-card fade-up">
+      <div class="impact-num"><span class="count" data-target="95">0</span><span class="impact-suffix">%+</span></div>
+      <div class="impact-label">Customer Satisfaction maintained consistently</div>
+    </div>
+    <div class="impact-card fade-up">
+      <div class="impact-num"><span class="count" data-target="20">0</span><span class="impact-suffix">%</span></div>
+      <div class="impact-label">Reduction in query resolution time</div>
+    </div>
+    <div class="impact-card fade-up">
+      <div class="impact-num"><span class="count" data-target="60">0</span><span class="impact-suffix">+</span></div>
+      <div class="impact-label">Customer interactions handled daily</div>
+    </div>
+    <div class="impact-card fade-up">
+      <div class="impact-num"><span class="count" data-target="4">0</span><span class="impact-suffix">+</span></div>
+      <div class="impact-label">Industries served — EdTech, HealthTech, Real Estate, BPO</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EXPERIENCE -->
+<div class="section-wrap" id="experience">
+  <div class="s-eye">Work Experience</div>
+  <h2 class="s-title">Career Journey</h2>
+  <p class="s-sub">From EdTech counselling to enterprise BPO — building expertise across sales and customer success.</p>
+  <div class="timeline">
+
+    <div class="tl-item fade-up">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-company">24/7.ai</div><div class="tl-role">Process Executive</div></div>
+          <div class="tl-period">Feb 2025 – Present</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Handled 40–60 customer interactions daily via voice and chat</li>
+          <li>Achieved 95%+ CSAT scores consistently across all review periods</li>
+          <li>Reduced query resolution time by 20% through process improvements</li>
+          <li>Managed escalation cases end-to-end, improving customer retention</li>
+          <li>Collaborated with cross-functional teams to elevate service quality</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">Voice &amp; Chat Support</span><span class="tl-tag">CSAT Management</span>
+          <span class="tl-tag">Escalation Handling</span><span class="tl-tag">Process Improvement</span><span class="tl-tag">CRM</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item fade-up">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-company">Living Spaces Technologies</div><div class="tl-role">Pre-Sales Executive</div></div>
+          <div class="tl-period">Apr 2024 – Aug 2024</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Tele-consulted incoming buyers through their entire property search journey</li>
+          <li>Managed inbound queries, scheduling and confirming site visits efficiently</li>
+          <li>Educated buyers on real estate appreciation strategies</li>
+          <li>Moderated negotiations between buyers and experts</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">Pre-Sales</span><span class="tl-tag">Real Estate</span>
+          <span class="tl-tag">Lead Nurturing</span><span class="tl-tag">Negotiation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item fade-up">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-company">Dentakay</div><div class="tl-role">Medical Consultant (Inside Sales)</div></div>
+          <div class="tl-period">Nov 2023 – Jan 2024</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Reached out to leads via telephone to generate qualified sales opportunities</li>
+          <li>Converted patient inquiries through consultative selling</li>
+          <li>Maintained patient database for seamless follow-up</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">Medical Sales</span><span class="tl-tag">Consultative Selling</span>
+          <span class="tl-tag">Lead Conversion</span><span class="tl-tag">Patient Relations</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item fade-up">
+      <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+      <div class="tl-card">
+        <div class="tl-header">
+          <div><div class="tl-company">Creta Class</div><div class="tl-role">Inside Sales Executive</div></div>
+          <div class="tl-period">Aug 2022 – Aug 2023</div>
+        </div>
+        <ul class="tl-bullets">
+          <li>Made outbound calls and followed up to convert interest into enrollment</li>
+          <li>Counselled parents, addressing concerns with empathy and clarity</li>
+          <li>Managed pipeline to consistently meet and exceed sales targets</li>
+        </ul>
+        <div class="tl-tags">
+          <span class="tl-tag">EdTech Sales</span><span class="tl-tag">Outbound Calls</span>
+          <span class="tl-tag">Parent Counselling</span><span class="tl-tag">Pipeline Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- SKILLS -->
+<div class="section-wrap" id="skills">
+  <div class="s-eye">Core Competencies</div>
+  <h2 class="s-title">What I Bring</h2>
+  <p class="s-sub">A blend of people skills, sales acumen, and process discipline across diverse customer-facing roles.</p>
+  <div class="skills-wrap">
+    <div class="skill-group fade-up">
+      <div class="sg-title"><div class="sg-icon">🎯</div>Sales &amp; Revenue</div>
+      <div class="skill-chips">
+        <span class="sk-chip">Lead Conversion</span><span class="sk-chip">Consultative Selling</span>
+        <span class="sk-chip">Outbound / Inbound Sales</span><span class="sk-chip">Pre-Sales Support</span>
+        <span class="sk-chip">Upselling &amp; Cross-selling</span><span class="sk-chip">Target Achievement</span>
+        <span class="sk-chip">Pipeline Management</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="sg-title"><div class="sg-icon">🤝</div>Client &amp; Customer</div>
+      <div class="skill-chips">
+        <span class="sk-chip">Customer Success</span><span class="sk-chip">Client Relationship Management</span>
+        <span class="sk-chip">CSAT / NPS Tracking</span><span class="sk-chip">Escalation Handling</span>
+        <span class="sk-chip">Retention Strategies</span><span class="sk-chip">Rapport Building</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="sg-title"><div class="sg-icon">💬</div>Communication</div>
+      <div class="skill-chips">
+        <span class="sk-chip">Persuasion &amp; Negotiation</span><span class="sk-chip">Active Listening</span>
+        <span class="sk-chip">Voice &amp; Chat Support</span><span class="sk-chip">Stakeholder Communication</span>
+        <span class="sk-chip">Cross-functional Collaboration</span>
+      </div>
+    </div>
+    <div class="skill-group fade-up">
+      <div class="sg-title"><div class="sg-icon">🛠</div>Tools &amp; Operations</div>
+      <div class="skill-chips">
+        <span class="sk-chip">CRM Platforms</span><span class="sk-chip">MS Office Suite</span>
+        <span class="sk-chip">Data Entry &amp; Reporting</span><span class="sk-chip">Process Improvement</span>
+        <span class="sk-chip">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- EDUCATION -->
+<div class="section-wrap" id="education">
+  <div class="s-eye">Education</div>
+  <h2 class="s-title">Academic Background</h2>
+  <p class="s-sub">Engineering fundamentals applied to a career built on human connection.</p>
+  <div class="edu-grid">
+    <div class="edu-card fade-up">
+      <div style="font-size:1.6rem;margin-bottom:10px">🎓</div>
+      <div class="edu-degree">B.Tech – Information Technology</div>
+      <div class="edu-school">Kakathiya University College of Engineering &amp; Technology</div>
+      <div class="edu-year">Jun 2018 – Aug 2022</div>
+      <div class="edu-score">CGPA: 7.2</div>
+    </div>
+    <div class="edu-card fade-up">
+      <div style="font-size:1.6rem;margin-bottom:10px">📚</div>
+      <div class="edu-degree">Intermediate – State Board</div>
+      <div class="edu-school">TTWR Junior College of Excellence</div>
+      <div class="edu-year">2017</div><div class="edu-score">Score: 916</div>
+    </div>
+    <div class="edu-card fade-up">
+      <div style="font-size:1.6rem;margin-bottom:10px">🏫</div>
+      <div class="edu-degree">Secondary School Certificate (SSC)</div>
+      <div class="edu-school">Little Flower Girls High School</div>
+      <div class="edu-year">2015</div><div class="edu-score">GPA: 8.8</div>
+    </div>
+  </div>
+  <div style="margin-top:36px;">
+    <div class="s-eye" style="margin-bottom:14px">Languages</div>
+    <div class="lang-row">
+      <div class="lang-card"><div class="lang-name">Telugu</div><div class="lang-level">Advanced</div></div>
+      <div class="lang-card"><div class="lang-name">English</div><div class="lang-level">Advanced</div></div>
+      <div class="lang-card"><div class="lang-name">Hindi</div><div class="lang-level">Basic</div></div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- STRENGTHS -->
+<div class="section-wrap">
+  <div class="s-eye">Personal Strengths</div>
+  <h2 class="s-title">What Sets Me Apart</h2>
+  <p class="s-sub">The qualities I bring to every team and every customer conversation.</p>
+  <div class="strengths-grid">
+    <div class="strength-item fade-up">
+      <div class="s-icon">🧠</div>
+      <div class="s-text"><strong style="color:var(--heading);">Analytical Thinker</strong><br>Identifies root causes and solves problems rationally under pressure.</div>
+    </div>
+    <div class="strength-item fade-up">
+      <div class="s-icon">👂</div>
+      <div class="s-text"><strong style="color:var(--heading);">Attentive Listener</strong><br>Hears what customers really need, not just what they say.</div>
+    </div>
+    <div class="strength-item fade-up">
+      <div class="s-icon">💡</div>
+      <div class="s-text"><strong style="color:var(--heading);">Creative Problem Solver</strong><br>Devises innovative solutions when standard approaches fall short.</div>
+    </div>
+    <div class="strength-item fade-up">
+      <div class="s-icon">🔄</div>
+      <div class="s-text"><strong style="color:var(--heading);">Highly Adaptable</strong><br>Thrives with change, shifting priorities, and new industry contexts.</div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<div class="section-wrap" id="contact">
+  <div class="s-eye">Let's Connect</div>
+  <h2 class="s-title">Open to Opportunities</h2>
+  <p class="s-sub">Looking for roles in Customer Success, Inside Sales, or Client Relations.</p>
+  <div class="contact-grid">
+    <a href="mailto:r.susmitha11@gmail.com" class="contact-card fade-up">
+      <div class="contact-card-icon">✉</div>
+      <div><div class="contact-card-label">Email</div><div class="contact-card-value">r.susmitha11@gmail.com</div></div>
+    </a>
+    <a href="tel:+917569489002" class="contact-card fade-up">
+      <div class="contact-card-icon">📱</div>
+      <div><div class="contact-card-label">Phone / WhatsApp</div><div class="contact-card-value">+91 75694 89002</div></div>
+    </a>
+    <div class="contact-card fade-up">
+      <div class="contact-card-icon">📍</div>
+      <div><div class="contact-card-label">Location</div><div class="contact-card-value">Bangalore, Karnataka</div></div>
+    </div>
+    <div class="contact-card fade-up">
+      <div class="contact-card-icon">🎯</div>
+      <div><div class="contact-card-label">Seeking Roles In</div><div class="contact-card-value">Sales · Customer Success · CRM</div></div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">SR.</div>
+  <div>Susmitha Rasthapuram · Sales &amp; Customer Success · Bangalore</div>
+  <div style="margin-top:5px;font-size:.72rem;opacity:.45;">© 2026 · Built for career growth 🚀</div>
+</footer>
+
+<script>
+/* ── HAMBURGER ── */
+var hamburger = document.getElementById('hamburger');
+var mobileMenu = document.getElementById('mobileMenu');
+
+function closeMobile() {
+  hamburger.classList.remove('open');
+  mobileMenu.style.display = 'none';
+  mobileMenu.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+hamburger.addEventListener('click', function() {
+  var isOpen = mobileMenu.classList.contains('open');
+  if (isOpen) {
+    closeMobile();
+  } else {
+    hamburger.classList.add('open');
+    mobileMenu.style.display = 'flex';
+    setTimeout(function(){ mobileMenu.classList.add('open'); }, 10);
+    document.body.style.overflow = 'hidden';
+  }
+});
+
+/* ── THEME ── */
+var html = document.documentElement;
+var toggleBtn  = document.getElementById('themeToggle');
+var toggleThumb = document.getElementById('toggleThumb');
+var toggleLabel = document.getElementById('toggleLabel');
+
+function setTheme(mode) {
+  if (mode === 'dark') {
+    html.setAttribute('data-theme','dark');
+    toggleThumb.textContent = '🌙';
+    toggleLabel.textContent = 'Dark';
+  } else {
+    html.removeAttribute('data-theme');
+    toggleThumb.textContent = '☀️';
+    toggleLabel.textContent = 'Light';
+  }
+  try { localStorage.setItem('theme', mode); } catch(e){}
+}
+
+setTheme(localStorage.getItem('theme') || 'light');
+
+toggleBtn.addEventListener('click', function() {
+  setTheme(html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+
+/* ── COUNT-UP ── */
+function countUp(el) {
+  var target = +el.getAttribute('data-target');
+  var step = target / 87;
+  var current = 0;
+  var timer = setInterval(function() {
+    current += step;
+    if (current >= target) { el.textContent = target; clearInterval(timer); }
+    else { el.textContent = Math.floor(current); }
+  }, 16);
+}
+
+/* ── SCROLL REVEAL ── */
+var observer = new IntersectionObserver(function(entries) {
+  entries.forEach(function(e) {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      e.target.querySelectorAll('.count').forEach(countUp);
+      observer.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.fade-up').forEach(function(el){ observer.observe(el); });
+
+/* ── HERO STATS ── */
+setTimeout(function() {
+  document.querySelectorAll('.stat-box .num[data-target]').forEach(function(el) {
+    var t = +el.getAttribute('data-target');
+    var c = 0, s = t / 60;
+    var timer = setInterval(function() {
+      c += s;
+      if (c >= t) {
+        el.textContent = t + (t === 3 ? '+' : (t === 95 ? '%+' : '+'));
+        clearInterval(timer);
+      } else { el.textContent = Math.floor(c); }
+    }, 16);
+  });
+}, 500);
+</script>
+</body>
+</html>
